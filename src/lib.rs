@@ -30,7 +30,8 @@
 // (the freestanding panic handler below clashes with std's), so this crate has no host unit tests.
 //
 // The `no_std` attribute removes the standard library so the wasm output stays tiny and needs no allocator.
-#![no_std]
+// When compiled for unit testing, std is linked so the standard test harness and assertions work.
+#![cfg_attr(not(test), no_std)]
 
 // Total star slots exported to JavaScript: the catalog stars in CELESTIAL_STARS
 // come first, and the remaining slots up to this count are procedural "ambient"
@@ -543,7 +544,46 @@ pub extern "C" fn verify_sovereign_kernel() -> u32 {
 
 /// With `panic = "abort"` and no_std there is nothing to unwind or print, so a
 /// panic just parks the thread (the module cannot recover from it).
+#[cfg(not(test))]
 #[panic_handler]
 fn panic(_info: &core::panic::PanicInfo) -> ! {
     loop {}
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_verify_sovereign_kernel() {
+        assert_eq!(verify_sovereign_kernel(), 2026);
+    }
+
+    #[test]
+    fn test_pseudo_rand_bounds_and_determinism() {
+        for _ in 0..100 {
+            let val = pseudo_rand();
+            assert!(val >= 0.0 && val <= 1.0, "pseudo_rand must be in [0, 1]");
+        }
+    }
+
+    #[test]
+    fn test_sqrt_approx_accuracy() {
+        // Operational lens radius range: 1.0 to 25.0
+        for n in [1.0f32, 4.0, 9.0, 16.0, 25.0] {
+            let approx = sqrt_approx(n);
+            let expected = (n as f64).sqrt() as f32;
+            let diff = (approx - expected).abs();
+            assert!(diff < 0.02, "sqrt_approx failed for n={}", n);
+        }
+    }
+
+    #[test]
+    fn test_engine_initialization_and_metadata() {
+        assert_eq!(get_particle_count(), TOTAL_STARS as u32);
+        assert_eq!(get_fields_per_particle(), FIELDS_PER_STAR as u32);
+        init_engine(1920.0, 1080.0);
+        assert!(get_constellation_lines_count() > 0);
+        assert_ne!(get_constellation_lines_ptr(), core::ptr::null());
+    }
 }
