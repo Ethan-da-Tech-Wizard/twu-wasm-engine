@@ -561,22 +561,22 @@ mod tests {
     #[test]
     fn test_engine_init_and_buffers() {
         init_engine(1920.0, 1080.0);
-        let star_ptr = get_star_buffer_ptr();
+        let star_ptr = update_simulation(960.0, 540.0, 0.016);
         assert!(!star_ptr.is_null());
-        let star_count = get_star_count();
-        assert_eq!(star_count, 128);
+        assert_eq!(get_particle_count(), 128);
+        assert_eq!(get_fields_per_particle(), 8);
 
-        let line_ptr = get_line_buffer_ptr();
+        let line_ptr = get_constellation_lines_ptr();
         assert!(!line_ptr.is_null());
-        let line_count = get_line_count();
+        let line_count = get_constellation_lines_count();
         assert!(line_count > 0);
     }
 
     #[test]
     fn test_simulation_step() {
         init_engine(1920.0, 1080.0);
-        update_simulation(960.0, 540.0, 0.016);
-        let star_ptr = get_star_buffer_ptr();
+        let star_ptr = update_simulation(960.0, 540.0, 0.016);
         assert!(!star_ptr.is_null());
+        assert!(get_celestial_scroll() >= 0.0);
     }
 }

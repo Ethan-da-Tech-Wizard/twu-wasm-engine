@@ -21,6 +21,12 @@ Sovereign WebAssembly celestial sphere and seasonal astronomical simulation engi
 ### 2. Zero-Copy WebGL Linear Memory Execution
 ![WASM Execution](docs/assets/wasm_engine_memory_instantiation.svg)
 
+## Verified Real Run
+
+Real `cargo test --lib`, freestanding `wasm32-unknown-unknown` release compilation (`8.6K` binary), and Node.js WebAssembly runtime verification (`node test_wasm.mjs`):
+
+![Verified Real Rust and WASM Run](docs/assets/verified-run.png)
+
 ## Features
 
 - **15 Astronomical Constellations**: Authentic star mappings accurately mapped across four seasonal cycles.
