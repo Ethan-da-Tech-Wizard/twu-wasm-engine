@@ -1,4 +1,15 @@
+<p align="center">
+  <img src="docs/twu-wasm-banner.svg" alt="twu-wasm-engine — 8.6 KB Pure-Rust (#![no_std]) WebAssembly Astronomy Engine" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Ethan-da-Tech-Wizard/twu-wasm-engine/actions/workflows/ci.yml"><img src="https://github.com/Ethan-da-Tech-Wizard/twu-wasm-engine/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+  <a href="https://github.com/Ethan-da-Tech-Wizard/twu-wasm-engine/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-38bdf8?style=flat-square" alt="Release v1.0.0"></a>
+</p>
+
 # twu-wasm-engine
+
+> **In Plain English:** `twu-wasm-engine` turns real astronomical star charts into a tiny, 8.6 KB WebAssembly module that rotates 15 constellations across all four seasons at a locked 60 FPS right inside the browser. Written in pure freestanding Rust with zero external dependencies and zero runtime memory allocations, it hands star coordinates straight to WebGL with no bloat, no trackers, and no garbage-collection stutter.
 
 Sovereign WebAssembly celestial sphere and seasonal astronomical simulation engine written in pure Rust (`#![no_std]`). Zero external dependencies, zero dynamic allocations at runtime, and zero telemetry.
 
